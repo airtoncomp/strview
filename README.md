@@ -9,7 +9,7 @@ The library has not been extensively tested, so it may not be suitable for produ
 cc -DDEBUG -std=gnu11 -Wall -Wpedantic -Wextra -Werror -g -o strview main.c strview.c && ./strview
 ```
 
-#Usage examples
+## Usage examples
 
 Create string view and print to stdout:
 
