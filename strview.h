@@ -86,7 +86,7 @@ int sv_to_int(strview_t sv, int *val);
 int sv_to_long(strview_t sv, long *val);
 
 int sv_walk_until_char(strview_t sv, char c, size_t start_pos, size_t *pos, size_t *cnt);
-int sv_split(strview_t sv, char c, strview_slice_t *out_arr, size_t *out_len);
+int sv_split(strview_t sv, char c, strview_slice_t **out_arr, size_t *out_len);
 
 void sv_print_safe_stdout(strview_t sv);
 void sv_println_safe_stdout(strview_t sv);
