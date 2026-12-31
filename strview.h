@@ -29,10 +29,23 @@
  * String view does not allocate memory to build string,
  * but it is a pointer to existing char* in memory.
  */
-typedef struct {
+typedef struct strview {
     const char *data;
     size_t len;
 } strview_t;
+
+/**
+ * strview_slice_t represents one slice (e.g., a token or word) from an input
+ * string, storing both its view and its original offsets:
+ * - sv:    String view for this slice (carries pointer and length).
+ * - start: Starting offset in the original input.
+ * - end:   Ending offset in the original input (inclusive).
+ */
+typedef struct strview_slice {
+    strview_t sv;
+    size_t start;
+    size_t end;
+} strview_slice_t;
 
 strview_t sv_from_cstr(const char *s);
 strview_t sv_from_cstr_len(const char *s, size_t len);
@@ -71,6 +84,9 @@ int sv_to_double(strview_t sv, double *val);
 int sv_to_float(strview_t sv, float *val);
 int sv_to_int(strview_t sv, int *val);
 int sv_to_long(strview_t sv, long *val);
+
+int sv_walk_until_char(strview_t sv, char c, size_t start_pos, size_t *pos, size_t *cnt);
+int sv_split(strview_t sv, char c, strview_slice_t *out_arr, size_t *out_len);
 
 void sv_print_safe_stdout(strview_t sv);
 void sv_println_safe_stdout(strview_t sv);

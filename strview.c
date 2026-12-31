@@ -541,3 +541,79 @@ inline void sv_println_safe_stdout(strview_t sv)
     }
     printf("%.*s\n", (int) sv.len, sv.data);
 }
+
+int sv_walk_until_char(strview_t sv, char c, size_t start_pos, size_t *pos, size_t *cnt)
+{
+    SV_RET_ERR_ON_NULL(sv.data, "string view *data points to null");    
+    SV_RET_ERR_ON_TRUE(start_pos > sv.len, "invalid starting position");
+
+    size_t i;
+    for (i = start_pos; i < sv.len; i++) {
+        if (sv.data[i] != c)
+            continue;
+        break;
+    }
+
+    *pos = i;
+
+    if (i == sv.len) {
+        if (sv.data[i-1] != c)
+            if (cnt) (*cnt)++;
+
+        /* Finished without error and there is
+           no more character 'c' */
+        return 1;
+
+    } else if (sv.data[i] != c) {
+        return 0;
+    }
+   
+    if (i > 0 && sv.data[i-1] != c)
+        if (cnt) (*cnt)++;
+
+    return 0;
+}
+
+int sv_split(strview_t sv, char c, strview_slice_t *out_arr, size_t *out_len)
+{
+    SV_RET_ERR_ON_NULL(sv.data, "string view *data points to null");    
+
+    size_t count = 0;
+    size_t start = 0;
+    size_t end = 0;
+
+    /* Alloc memory */
+    if (!out_arr) {
+        while (end < sv.len) {
+            start = end;
+            sv_walk_until_char(sv, c, start, &end, &count);
+            end++;
+        }
+
+        printf("count: %zu\n", count);
+        out_arr = malloc(sizeof(*out_arr) * count);
+        if (!out_arr)
+            return -1;
+    }
+      
+    start = 0;
+    end = 0;
+
+    size_t j = 0;
+
+    while (end < sv.len) {
+        start = end;
+        sv_walk_until_char(sv, c, start, &end, &count);
+        out_arr[j++] = (strview_slice_t) {
+            .sv.data = sv.data + start,
+            .sv.len = end - start,
+            .start = start,
+            .end = end - 1
+        };
+        end++;
+    }
+
+    *out_len = count;
+    
+    return 0; 
+}
