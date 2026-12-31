@@ -180,6 +180,20 @@ void test_strview()
     printf("string to int: %d\n", i);
     printf("string to long: %ld\n", l);
 
+    printf("\n");
+
+    strview_t sv25 = sv_from_cstr("Hello, World!");
+    strview_slice_t *sv_slice_arr = NULL;
+    size_t sv_slice_arr_len;
+
+    sv_split(sv25, ' ', &sv_slice_arr, &sv_slice_arr_len);
+    for (size_t i = 0; i < sv_slice_arr_len; i++)
+        sv_println_safe_stdout(sv_slice_arr[i].sv);
+
+    printf("array of slice len: %zu\n", sv_slice_arr_len);
+
+    free(sv_slice_arr);
+
     printf("--- END: TEST STRVIEW ---\n");
 }
 
