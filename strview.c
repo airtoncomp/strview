@@ -574,37 +574,20 @@ int sv_walk_until_char(strview_t sv, char c, size_t start_pos, size_t *pos, size
     return 0;
 }
 
-int sv_split(strview_t sv, char c, strview_slice_t **out_slices, size_t *out_len)
+int sv_split(strview_t sv, char c, strview_slice_t *out_slices, size_t *out_len)
 {
     SV_RET_ERR_ON_NULL(sv.data, "string view *data points to null");    
+    SV_RET_ERR_ON_NULL(out_slices, "string slice view points to null");    
 
     size_t count = 0;
     size_t start = 0;
-    size_t end = 0;
-
-    /* Alloc memory */
-    if (!*out_slices) {
-        while (end < sv.len) {
-            start = end;
-            sv_walk_until_char(sv, c, start, &end, &count);
-            end++;
-        }
-
-        *out_slices = malloc(sizeof(**out_slices) * count);
-        if (!*out_slices)
-            return -1;
-    }
-      
-    count = 0;
-    start = 0;
-    end = 0;
-
+    size_t end = 0;  
     size_t j = 0;
 
     while (end < sv.len) {
         start = end;
         sv_walk_until_char(sv, c, start, &end, &count);
-        (*out_slices)[j++] = (strview_slice_t) {
+        out_slices[j++] = (strview_slice_t) {
             .sv.data = sv.data + start,
             .sv.len = end - start,
             .start = start,
