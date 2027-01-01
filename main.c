@@ -190,7 +190,15 @@ void test_strview()
     for (size_t i = 0; i < sv_slice_arr_len; i++)
         sv_println_safe_stdout(sv_slice_arr[i].sv);
 
-    printf("array of slice len: %zu\n", sv_slice_arr_len);
+    printf("\n");
+
+    strview_t sv26 = sv_from_cstr("Hello\t\t1/www\t\t# this is test\n");
+    strview_slice_t sv_slice_arr2[10];
+    size_t sv_slice_arr_len2;
+
+    sv_split(sv26, '\t', sv_slice_arr2, &sv_slice_arr_len2);
+    for (size_t i = 0; i < sv_slice_arr_len2; i++)
+        sv_println_safe_stdout(sv_slice_arr2[i].sv);
 
     printf("--- END: TEST STRVIEW ---\n");
 }
