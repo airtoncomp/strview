@@ -559,15 +559,13 @@ int sv_walk_until_char(strview_t sv, char c, size_t start_pos, size_t *pos, size
     if (i == sv.len) {
         if (sv.data[i-1] != c)
             if (cnt) (*cnt)++;
-
-        /* Finished without error and there is
-           no more character 'c' */
-        return 1;
-
-    } else if (sv.data[i] != c) {
         return 0;
     }
-   
+
+    if (sv.data[i] != c) {
+        return 0;
+    }
+
     if (i > 0 && sv.data[i-1] != c)
         if (cnt) (*cnt)++;
 
@@ -585,13 +583,17 @@ int sv_split(strview_t sv, char c, strview_slice_t *out_slices, size_t *out_len)
     size_t j = 0;
 
     while (end < sv.len) {
+        if (sv.data[end] == c) {
+            end++;
+            continue;
+        }
         start = end;
         sv_walk_until_char(sv, c, start, &end, &count);
         out_slices[j++] = (strview_slice_t) {
             .sv.data = sv.data + start,
             .sv.len = end - start,
             .start = start,
-            .end = end - 1
+            .end = end
         };
         end++;
     }
