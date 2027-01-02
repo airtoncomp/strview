@@ -80,8 +80,8 @@ int sv_to_cstr(strview_t sv, char *buf, size_t buflen)
     SV_RET_ERR_ON_NULL(sv.data, "string view *data points to null");
     SV_RET_ERR_ON_TRUE(buflen < sv.len, "insufficient buffer room");
     memcpy(buf, sv.data, sv.len);
-    buf[sv.len] = '\0';  
-    return sv.len;
+    buf[sv.len+1] = '\0';  
+    return sv.len+1;
 }
 
 inline size_t sv_len(strview_t sv)
