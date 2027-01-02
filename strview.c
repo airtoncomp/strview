@@ -166,7 +166,7 @@ int sv_rem_suffix_save(strview_t *sv, size_t start_pos, strview_t *save)
 
 int sv_cmp(strview_t a, strview_t b)
 {
-    return strcmp(a.data, b.data);
+    return strncmp(a.data, b.data, a.len);
 }
 
 int sv_find_char(strview_t sv, char c, size_t *pos)
